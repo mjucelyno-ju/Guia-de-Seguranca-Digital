@@ -81,7 +81,7 @@ function classificarResultado(media: number): NivelProtecao {
     if (media >= 4) return "intermediaria";
     return "basica";
 }
-
+// confere se os dados do array praticas fazem sentido antes de a página ser montada.
 function validarPraticas(lista: PraticaSeguranca[]): string[] {
     const erros: string[] = [];
     const ids = new Set<string>();
@@ -94,7 +94,8 @@ function validarPraticas(lista: PraticaSeguranca[]): string[] {
     }
     return erros;
 }
-
+// atualiza o estado de uma prática:
+//  ela procura a prática pelo id e registra se ela foi marcada ou desmarcada.
 function alternarPratica(id: string, atendida: boolean): PraticaSeguranca | null {
     const pratica = praticas.find(p => p.id === id);
     if (pratica === undefined) return null;
@@ -212,7 +213,8 @@ function reiniciar(): void {
     atualizarIndicadores();
     document.querySelector<HTMLInputElement>("#lista-praticas input")?.focus();
 }
-
+// Essa função é o ponto de partida do app:
+//  ela decide se a página pode funcionar e, se puder, monta tudo.
 function iniciar(): void {
     if (praticas.length === 0) {
         definirEstado("vazio", "Nenhuma prática cadastrada.");
